@@ -15,13 +15,13 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="w-full bg-white shadow-sm">
+    <nav className="w-full bg-gray-900 shadow-sm">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
         {/* Logo */}
         <Link
           href="/"
-          className="text-2xl font-bold text-blue-600"
+          className="text-2xl font-bold text-blue-600 hover:text-blue-400 transition"
           onClick={() => setMenuOpen(false)}
         >
           Taskora
@@ -33,7 +33,7 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="text-gray-700 hover:text-blue-600 transition"
+              className="text-white hover:text-blue-400 transition"
             >
               {link.name}
             </Link>
@@ -51,7 +51,7 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-2xl text-gray-800"
+          className="md:hidden text-2xl text-white"
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
         >
@@ -61,13 +61,13 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {menuOpen && (
-        <div className="md:hidden border-t border-gray-100 px-6 py-4 flex flex-col gap-4 bg-white">
+        <div className="md:hidden border-t border-gray-700 px-6 py-4 flex flex-col gap-4 bg-gray-900">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="text-gray-700 hover:text-blue-600"
+              className="text-white hover:text-blue-400 transition"
             >
               {link.name}
             </Link>
@@ -76,7 +76,7 @@ export default function Navbar() {
           <Link
             href="/login"
             onClick={() => setMenuOpen(false)}
-            className="bg-blue-600 text-white text-center px-5 py-2 rounded-lg"
+            className="bg-blue-600 text-white text-center px-5 py-2 rounded-lg hover:bg-blue-700"
           >
             Login
           </Link>
