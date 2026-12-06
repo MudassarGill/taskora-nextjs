@@ -1,57 +1,155 @@
+"use client";
+
+import { useState } from "react";
 
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [topic, setTopic] = useState("Table Collection Inquiry");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) return;
+    setSubmitted(true);
+    setName("");
+    setEmail("");
+    setMessage("");
+  };
+
   return (
-    <main className="min-h-screen bg-gray-50 px-6 py-20">
-      <div className="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-sm">
-        <h1 className="text-3xl font-bold text-gray-900">
-          Contact Us
-        </h1>
-
-        <p className="text-gray-600 mt-3">
-          Have a question? Send us a message.
-        </p>
-
-        <form className="mt-8 space-y-5">
+    <main className="min-h-screen bg-stone-50 px-6 py-20">
+      <div className="max-w-5xl mx-auto grid md:grid-cols-5 gap-10">
+        {/* Showroom Details */}
+        <div className="md:col-span-2 bg-stone-900 text-white p-8 rounded-2xl flex flex-col justify-between">
           <div>
-            <label className="block text-gray-700 mb-2">
-              Your Name
-            </label>
-            <input
-              type="text"
-              placeholder="Enter your name"
-              className="w-full border border-gray-300 rounded-lg p-3 text-gray-900"
-            />
+            <span className="text-xs font-semibold uppercase tracking-widest text-amber-400">
+              Get in Touch
+            </span>
+            <h1 className="text-3xl font-bold mt-2">Visit Sofa Store</h1>
+            <p className="text-stone-300 mt-4 leading-7">
+              Have a question about our sofas, table sizes, or wood finishes?
+              Send us a message or stop by the showroom.
+            </p>
           </div>
 
-          <div>
-            <label className="block text-gray-700 mb-2">
-              Email Address
-            </label>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="w-full border border-gray-300 rounded-lg p-3 text-gray-900"
-            />
+          <div className="mt-8 space-y-4 text-sm text-stone-300 border-t border-stone-800 pt-6">
+            <div>
+              <p className="text-stone-400">Address</p>
+              <p className="font-medium text-white">
+                124 Oakwood Avenue, Design District
+              </p>
+            </div>
+            <div>
+              <p className="text-stone-400">Email</p>
+              <p className="font-medium text-amber-400">hello@sofastore.com</p>
+            </div>
+            <div>
+              <p className="text-stone-400">Phone</p>
+              <p className="font-medium text-white">+1 (555) 234-5678</p>
+            </div>
           </div>
+        </div>
 
-          <div>
-            <label className="block text-gray-700 mb-2">
-              Message
-            </label>
-            <textarea
-              rows="5"
-              placeholder="Write your message"
-              className="w-full border border-gray-300 rounded-lg p-3 text-gray-900"
-            />
-          </div>
+        {/* Inquiry Form */}
+        <div className="md:col-span-3 bg-white p-8 rounded-2xl shadow-sm border border-stone-200">
+          <h2 className="text-2xl font-bold text-stone-900">
+            Send Us a Message
+          </h2>
+          <p className="text-stone-600 mt-2 text-sm">
+            We typically reply within one business day.
+          </p>
 
-          <button
-            type="button"
-            className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
-          >
-            Send Message
-          </button>
-        </form>
+          {submitted && (
+            <div className="mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+              Thank you! Your inquiry has been received by the Sofa Store team.
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="block text-sm font-medium text-stone-700 mb-2"
+              >
+                Your Name
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter your name"
+                className="w-full border border-stone-300 rounded-lg p-3 text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-600"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-email"
+                className="block text-sm font-medium text-stone-700 mb-2"
+              >
+                Email Address
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                className="w-full border border-stone-300 rounded-lg p-3 text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-600"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-topic"
+                className="block text-sm font-medium text-stone-700 mb-2"
+              >
+                Topic
+              </label>
+              <select
+                id="contact-topic"
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+                className="w-full border border-stone-300 rounded-lg p-3 text-stone-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-600"
+              >
+                <option>Table Collection Inquiry</option>
+                <option>Custom Sofa Order</option>
+                <option>Reupholstery Service</option>
+                <option>Showroom Appointment</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block text-sm font-medium text-stone-700 mb-2"
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                rows="4"
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Tell us about your sofa or table needs"
+                className="w-full border border-stone-300 rounded-lg p-3 text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-600"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-amber-700 text-white font-semibold py-3 rounded-lg hover:bg-amber-600 transition cursor-pointer"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
       </div>
     </main>
   );

@@ -1,8 +1,6 @@
 import mainBannerImage from "@/public/main image.jpg";
 import tableOneImage from "@/public/table 1.jpg";
 import tableTwoImage from "@/public/table 2.jpg";
-import tableThreeImage from "@/public/table 3.avif";
-import tableFiveImage from "@/public/table 5.avif";
 
 export const bannerData = {
   image: mainBannerImage,
@@ -53,7 +51,7 @@ export const tableProducts = [
       "Compact sofa-side table ideal for reading lamps, tea cups, and framed decor.",
     description:
       "Compact enough to tuck right beside an armchair or sofa armrest, the Studio Accent Side Table brings balanced proportion and everyday utility to smaller corners.",
-    image: tableThreeImage,
+    image: "/table 3.avif",
     alt: "Studio Accent Side Table beside living room seating",
   },
   {
@@ -67,7 +65,7 @@ export const tableProducts = [
       "Sleek behind-the-sofa or entryway table with timeless craftsmanship.",
     description:
       "Whether placed behind a floating living room sofa or along an entryway wall, the Artisan Console Table offers a refined surface with sturdy everyday durability.",
-    image: tableFiveImage,
+    image: "/table 5.avif",
     alt: "Artisan Console Table with warm wood finish",
   },
 ];
@@ -110,3 +108,4 @@ export const sofaServices = [
     tag: "Care",
   },
 ];
+
