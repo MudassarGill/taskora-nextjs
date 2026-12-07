@@ -91,7 +91,23 @@
       "tag": "Care"
     }
   ],
-  "inquiries": [],
-  "users": []
+  "inquiries": [
+    {
+      "id": 1,
+      "name": "real story",
+      "email": "storyreal208@gmail.com",
+      "topic": "Table Collection Inquiry",
+      "message": "Hello dear i need this collection",
+      "created_at": "2026-12-07T07:50:12.506895+00:00"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Mudassar",
+      "email": "storyreal208@gmail.com",
+      "hashed_password": "e8a9e7fbf1798cafb58e392b2260572e$b93bdf23217396579e3a2ea0a5fac6de39d3b230390620096b8e20a1f5d950b8",
+      "created_at": "2026-12-07T07:49:36.100773+00:00"
+    }
+  ]
 }
-
