@@ -1,13 +1,30 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { sofaServices } from "@/data/products";
-
-export const metadata = {
-  title: "Services | Sofa Store",
-  description:
-    "Explore custom sofa tailoring, table matching, reupholstery, and delivery services at Sofa Store.",
-};
+import { fetchServices } from "@/lib/api";
 
 export default function Services() {
+  const [services, setServices] = useState(sofaServices);
+
+  useEffect(() => {
+    let active = true;
+    fetchServices()
+      .then((data) => {
+        if (active && Array.isArray(data) && data.length > 0) {
+          setServices(data);
+        }
+      })
+      .catch(() => {
+        // Keep local fallback when backend is not running
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <main className="min-h-screen bg-stone-50 px-6 py-20">
       <div className="max-w-7xl mx-auto">
@@ -25,7 +42,7 @@ export default function Services() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-          {sofaServices.map((service) => (
+          {services.map((service) => (
             <div
               key={service.title}
               className="bg-white p-8 rounded-2xl shadow-sm border border-stone-200 hover:shadow-md transition"

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import ProductBox from "@/components/ProductBox";
-import { bannerData, tableProducts } from "@/data/products";
+import FeaturedTables from "@/components/FeaturedTables";
+import { bannerData } from "@/data/products";
 
 const highlights = [
   {
@@ -95,11 +95,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-          {tableProducts.map((item) => (
-            <ProductBox key={item.slug} item={item} />
-          ))}
-        </div>
+        <FeaturedTables />
       </section>
 
       {/* Why Sofa Store Section */}

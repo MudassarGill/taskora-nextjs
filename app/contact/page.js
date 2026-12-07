@@ -1,21 +1,45 @@
 "use client";
 
 import { useState } from "react";
+import { API_URL, submitInquiry } from "@/lib/api";
 
 export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("Table Collection Inquiry");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [savedInquiry, setSavedInquiry] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
-    setName("");
-    setEmail("");
-    setMessage("");
+
+    setSubmitting(true);
+    setErrorMessage("");
+    setSavedInquiry(null);
+
+    try {
+      const result = await submitInquiry({
+        name: name.trim(),
+        email: email.trim(),
+        topic,
+        message: message.trim(),
+      });
+      setSavedInquiry(result);
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch (err) {
+      setErrorMessage(
+        err.message === "Failed to fetch"
+          ? `Could not connect to FastAPI backend at ${API_URL}. Make sure uvicorn is running.`
+          : err.message
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -58,12 +82,19 @@ export default function Contact() {
             Send Us a Message
           </h2>
           <p className="text-stone-600 mt-2 text-sm">
-            We typically reply within one business day.
+            Messages are saved directly via FastAPI into the store data file.
           </p>
 
-          {submitted && (
+          {savedInquiry && (
             <div className="mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
-              Thank you! Your inquiry has been received by the Sofa Store team.
+              Thank you, <strong>{savedInquiry.name}</strong>! Your inquiry (#
+              {savedInquiry.id}) has been saved to the backend.
+            </div>
+          )}
+
+          {errorMessage && (
+            <div className="mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm">
+              {errorMessage}
             </div>
           )}
 
@@ -79,6 +110,7 @@ export default function Contact() {
                 id="contact-name"
                 type="text"
                 required
+                minLength={2}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name"
@@ -135,6 +167,7 @@ export default function Contact() {
                 id="contact-message"
                 rows="4"
                 required
+                minLength={5}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell us about your sofa or table needs"
@@ -144,9 +177,10 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="w-full bg-amber-700 text-white font-semibold py-3 rounded-lg hover:bg-amber-600 transition cursor-pointer"
+              disabled={submitting}
+              className="w-full bg-amber-700 text-white font-semibold py-3 rounded-lg hover:bg-amber-600 transition cursor-pointer disabled:opacity-60"
             >
-              Send Message
+              {submitting ? "Sending..." : "Send Message"}
             </button>
           </form>
         </div>

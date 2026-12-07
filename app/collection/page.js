@@ -1,25 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProductBox from "@/components/ProductBox";
 import { tableProducts } from "@/data/products";
+import { fetchProducts } from "@/lib/api";
 
 const categories = ["All", "Coffee Tables", "Side Tables", "Console Tables"];
 
 export default function CollectionPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [items, setItems] = useState(tableProducts);
+  const [sourceLabel, setSourceLabel] = useState("Local Preview");
 
-  const filteredItems =
-    selectedCategory === "All"
-      ? tableProducts
-      : tableProducts.filter((item) => item.category === selectedCategory);
+  useEffect(() => {
+    let active = true;
+    fetchProducts(selectedCategory)
+      .then((data) => {
+        if (!active) return;
+        setItems(data);
+        setSourceLabel("FastAPI Backend");
+      })
+      .catch(() => {
+        if (!active) return;
+        const fallback =
+          selectedCategory === "All"
+            ? tableProducts
+            : tableProducts.filter((p) => p.category === selectedCategory);
+        setItems(fallback);
+        setSourceLabel("Local Preview");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [selectedCategory]);
 
   return (
     <main className="min-h-screen bg-stone-50 px-6 py-20">
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-sm font-semibold uppercase tracking-widest text-amber-700">
-            Sofa Store Gallery
+            Sofa Store Gallery &bull; {sourceLabel}
           </span>
           <h1 className="text-4xl md:text-5xl font-bold text-stone-900 mt-2">
             Table &amp; Living Room Boxes
@@ -50,7 +71,7 @@ export default function CollectionPage() {
 
         {/* Product Boxes Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-          {filteredItems.map((item) => (
+          {items.map((item) => (
             <ProductBox key={item.slug} item={item} />
           ))}
         </div>
@@ -58,4 +79,3 @@ export default function CollectionPage() {
     </main>
   );
 }
-
